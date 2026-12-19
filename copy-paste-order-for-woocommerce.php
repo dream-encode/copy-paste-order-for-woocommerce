@@ -15,14 +15,15 @@
  * Plugin Name:       Copy & Paste Order for WooCommerce
  * Plugin URI:        https://github.com/dream-encode/copy-paste-order-for-woocommerce
  * Description:       A small utility plugin to help copy WooCommerce orders from one site to another with just a couple of clicks.
- * Version:           1.0.4
+ * Version:           1.1.0
  * Author:            David Baumwald
  * Author URI:        https://dream-encode.com
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       copy-paste-order-for-woocommerce
  * Domain Path:       /languages
- * Requires plugins:  woocommerce
+ * Requires Plugins:  woocommerce
+ * WC tested up to:   11.4
  * GitHub Plugin URI: dream-encode/copy-paste-order-for-woocommerce
  * Primary Branch:    main
  * Release Asset:     true
@@ -62,6 +63,19 @@ function copy_paste_order_for_woocommerce_deactivate() {
 
 register_activation_hook( __FILE__, 'copy_paste_order_for_woocommerce_activate' );
 register_deactivation_hook( __FILE__, 'copy_paste_order_for_woocommerce_deactivate' );
+
+/**
+ * Declare compatibility with WooCommerce High-Performance Order Storage.
+ *
+ * @since  1.1.0
+ * @return void
+ */
+function copy_paste_order_for_woocommerce_declare_hpos_compatibility() {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+	}
+}
+add_action( 'before_woocommerce_init', 'copy_paste_order_for_woocommerce_declare_hpos_compatibility' );
 
 /**
  * Begins execution of the plugin.

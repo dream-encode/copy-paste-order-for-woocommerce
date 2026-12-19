@@ -46,7 +46,40 @@ function copy_paste_order_for_woocommerce_admin_screens_with_assets() {
 				'localized' => true,
 			),
 		),
+		'woocommerce_page_wc-orders' => array(
+			array(
+				'name'       => 'orders-page',
+				'localized'  => true,
+				'conditions' => copy_paste_order_for_woocommerce_is_orders_list_screen(),
+			),
+		),
 	);
+}
+
+/**
+ * Whether the current admin screen is the list of orders.
+ *
+ * With High-Performance Order Storage, the list and the screens that add or edit
+ * an order share one screen ID and differ by the `action` query argument.
+ *
+ * @since  1.1.0
+ * @return bool
+ */
+function copy_paste_order_for_woocommerce_is_orders_list_screen() {
+	$current_screen = get_current_screen();
+
+	if ( ! $current_screen instanceof WP_Screen ) {
+		return false;
+	}
+
+	if ( 'edit-shop_order' === $current_screen->id ) {
+		return true;
+	}
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+
+	return 'woocommerce_page_wc-orders' === $current_screen->id && ! in_array( $action, array( 'edit', 'new' ), true );
 }
 
 /**
@@ -56,14 +89,17 @@ function copy_paste_order_for_woocommerce_admin_screens_with_assets() {
  * @return array<string, array<string, mixed>>
  */
 function copy_paste_order_for_woocommerce_get_admin_screens_localization_data() {
-	return array(
-		'edit-shop_order' => array(
-			'NONCES' => array(
-				'COPY_ORDER'  => wp_create_nonce( 'COPY_ORDER' ),
-				'PASTE_ORDER' => wp_create_nonce( 'PASTE_ORDER' ),
-				'REST'        => wp_create_nonce( 'wp_rest' ),
-			),
+	$orders_page = array(
+		'NONCES' => array(
+			'COPY_ORDER'  => wp_create_nonce( 'COPY_ORDER' ),
+			'PASTE_ORDER' => wp_create_nonce( 'PASTE_ORDER' ),
+			'REST'        => wp_create_nonce( 'wp_rest' ),
 		),
+	);
+
+	return array(
+		'edit-shop_order'            => $orders_page,
+		'woocommerce_page_wc-orders' => $orders_page,
 	);
 }
 
@@ -771,6 +807,16 @@ function copy_paste_order_for_woocommerce_create_order_from_data( $order_data ) 
 				$source_order_id
 			);
 
+			/**
+			 * Filter the order note added to the new order.
+			 *
+			 * @since  1.1.0
+			 * @param  string    $note       The order note.
+			 * @param  WC_Order  $order      The created order object.
+			 * @param  array     $order_data The complete order data array from JSON.
+			 */
+			$note = apply_filters( 'copy-paste-order-for-woocommerce/import-order/order-note', $note, $order, $order_data );
+
 			$order->add_order_note( $note );
 		}
 
@@ -786,7 +832,7 @@ function copy_paste_order_for_woocommerce_create_order_from_data( $order_data ) 
 		return array(
 			'success'  => true,
 			'order_id' => $order->get_id(),
-			'edit_url' => admin_url( 'post.php?post=' . $order->get_id() . '&action=edit' ),
+			'edit_url' => $order->get_edit_order_url(),
 			'message'  => sprintf(
 				/* translators: %d: Order ID. */
 				__( 'Order #%d created successfully.', 'copy-paste-order-for-woocommerce' ),

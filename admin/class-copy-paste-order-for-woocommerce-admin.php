@@ -49,15 +49,15 @@ class Copy_Paste_Order_For_Woocommerce_Admin {
 				continue;
 			}
 
-			if ( ! empty( $asset['types'] ) && ! in_array( 'style', $asset['types'], true ) ) {
-				continue;
-			}
-
-			if ( isset( $asset['conditions'] ) && false === $asset['conditions'] ) {
-				continue;
-			}
-
 			foreach ( $assets as $asset ) {
+				if ( ! empty( $asset['types'] ) && ! in_array( 'style', $asset['types'], true ) ) {
+					continue;
+				}
+
+				if ( isset( $asset['conditions'] ) && false === $asset['conditions'] ) {
+					continue;
+				}
+
 				$asset_base_url = COPY_PASTE_ORDER_FOR_WOOCOMMERCE_PLUGIN_URL . 'admin/';
 
 				$asset_file = include COPY_PASTE_ORDER_FOR_WOOCOMMERCE_PLUGIN_PATH . "admin/assets/dist/js/admin-{$asset['name']}.min.asset.php";
@@ -160,9 +160,7 @@ class Copy_Paste_Order_For_Woocommerce_Admin {
 	 * @return void
 	 */
 	public function add_copy_order_container() {
-		$current_screen = get_current_screen();
-
-		if ( ! $current_screen || ! in_array( $current_screen->id, array( 'edit-shop_order', 'woocommerce_page_wc-orders' ), true ) ) {
+		if ( ! copy_paste_order_for_woocommerce_is_orders_list_screen() ) {
 			return;
 		}
 
@@ -180,9 +178,7 @@ class Copy_Paste_Order_For_Woocommerce_Admin {
 	 * @return void
 	 */
 	public function add_paste_order_button() {
-		$current_screen = get_current_screen();
-
-		if ( ! $current_screen instanceof WP_Screen || 'edit-shop_order' !== $current_screen->id ) {
+		if ( ! copy_paste_order_for_woocommerce_is_orders_list_screen() ) {
 			return;
 		}
 
