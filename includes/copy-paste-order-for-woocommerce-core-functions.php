@@ -807,6 +807,16 @@ function copy_paste_order_for_woocommerce_create_order_from_data( $order_data ) 
 				$source_order_id
 			);
 
+			/**
+			 * Filter the order note added to the new order.
+			 *
+			 * @since  1.1.0
+			 * @param  string    $note       The order note.
+			 * @param  WC_Order  $order      The created order object.
+			 * @param  array     $order_data The complete order data array from JSON.
+			 */
+			$note = apply_filters( 'copy-paste-order-for-woocommerce/import-order/order-note', $note, $order, $order_data );
+
 			$order->add_order_note( $note );
 		}
 
