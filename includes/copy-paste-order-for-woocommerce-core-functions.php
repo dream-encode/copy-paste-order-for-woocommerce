@@ -341,6 +341,14 @@ function copy_paste_order_for_woocommerce_get_json_order_data( $order ) {
  * @return array{valid: bool, errors: string[]}
  */
 function copy_paste_order_for_woocommerce_validate_order_data( $order_data ) {
+	/**
+	 * Filter the order data before validation and import.
+	 *
+	 * @since  1.0.0
+	 * @param  array  $order_data  The order data array from JSON.
+	 */
+	$order_data = apply_filters( 'copy-paste-order-for-woocommerce/import-order/before-validation', $order_data );
+
 	$errors = array();
 
 	if ( ! isset( $order_data['_cpofw_export'] ) ) {
@@ -380,13 +388,6 @@ function copy_paste_order_for_woocommerce_validate_order_data( $order_data ) {
  */
 function copy_paste_order_for_woocommerce_create_order_from_data( $order_data ) {
 	try {
-		/**
-		 * Filter the order data before validation and import.
-		 *
-		 * @since  1.0.0
-		 * @param  array  $order_data  The order data array from JSON.
-		 */
-		$order_data = apply_filters( 'copy-paste-order-for-woocommerce/import-order/before-validation', $order_data );
 
 		$validation = copy_paste_order_for_woocommerce_validate_order_data( $order_data );
 
@@ -770,6 +771,16 @@ function copy_paste_order_for_woocommerce_create_order_from_data( $order_data ) 
 				$source_site,
 				$source_order_id
 			);
+
+			/**
+			 * Filter the order note added to the new order.
+			 *
+			 * @since  1.1.0
+			 * @param  string    $note       The order note.
+			 * @param  WC_Order  $order      The created order object.
+			 * @param  array     $order_data The complete order data array from JSON.
+			 */
+			$note = apply_filters( 'copy-paste-order-for-woocommerce/import-order/order-note', $note, $order, $order_data );
 
 			$order->add_order_note( $note );
 		}
