@@ -4,7 +4,7 @@ Donate link: https://dream-encode.com/
 Tags: copy, paste, clone, order, woocommerce
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: [NEXT_VERSION]
+Stable tag: 1.1.0
 Requires PHP: 8.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html

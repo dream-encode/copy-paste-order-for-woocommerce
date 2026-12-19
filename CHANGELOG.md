@@ -1,6 +1,6 @@
 # Changelog
 
-## [NEXT_VERSION] - [UNRELEASED]
+## [1.1.0] - 2026-12-19
 * ENH: WooCommerce - Declare compatibility with High-Performance Order Storage (HPOS).
 * ENH: Paste order - Add the `copy-paste-order-for-woocommerce/import-order/order-note` filter for the note added to the new order.
 * BUG: Orders screen - The copy and paste buttons are shown on the HPOS orders list, the default for new stores. They were shown on the older orders screen only.

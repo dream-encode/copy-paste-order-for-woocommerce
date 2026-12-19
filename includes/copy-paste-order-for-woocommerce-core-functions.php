@@ -62,7 +62,7 @@ function copy_paste_order_for_woocommerce_admin_screens_with_assets() {
  * With High-Performance Order Storage, the list and the screens that add or edit
  * an order share one screen ID and differ by the `action` query argument.
  *
- * @since  [NEXT_VERSION]
+ * @since  1.1.0
  * @return bool
  */
 function copy_paste_order_for_woocommerce_is_orders_list_screen() {
