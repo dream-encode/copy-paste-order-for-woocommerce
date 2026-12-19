@@ -22,7 +22,8 @@
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       copy-paste-order-for-woocommerce
  * Domain Path:       /languages
- * Requires plugins:  woocommerce
+ * Requires Plugins:  woocommerce
+ * WC tested up to:   11.4
  * GitHub Plugin URI: dream-encode/copy-paste-order-for-woocommerce
  * Primary Branch:    main
  * Release Asset:     true
@@ -62,6 +63,19 @@ function copy_paste_order_for_woocommerce_deactivate() {
 
 register_activation_hook( __FILE__, 'copy_paste_order_for_woocommerce_activate' );
 register_deactivation_hook( __FILE__, 'copy_paste_order_for_woocommerce_deactivate' );
+
+/**
+ * Declare compatibility with WooCommerce High-Performance Order Storage.
+ *
+ * @since  [NEXT_VERSION]
+ * @return void
+ */
+function copy_paste_order_for_woocommerce_declare_hpos_compatibility() {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+	}
+}
+add_action( 'before_woocommerce_init', 'copy_paste_order_for_woocommerce_declare_hpos_compatibility' );
 
 /**
  * Begins execution of the plugin.

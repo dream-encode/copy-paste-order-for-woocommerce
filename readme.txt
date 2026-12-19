@@ -3,7 +3,7 @@ Contributors: davidbaumwald
 Donate link: https://dream-encode.com/
 Tags: copy, paste, clone, order, woocommerce, migration, transfer, duplicate
 Requires at least: 6.2
-Tested up to: 6.8
+Tested up to: 7.2
 Stable tag: 1.0.4
 Requires PHP: 8.2
 License: GPLv2

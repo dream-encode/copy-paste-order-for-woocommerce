@@ -25,6 +25,8 @@ const OrderSummary = ( { orderData } ) => {
 		return null
 	}
 
+	const lineItems = Object.values( orderData.line_items ?? {} )
+
 	const formatDate = ( dateString ) => {
 		try {
 			return new Date( dateString ).toLocaleDateString()
@@ -123,17 +125,17 @@ const OrderSummary = ( { orderData } ) => {
 						</>
 					) }
 
-					{ orderData.line_items && orderData.line_items.length > 0 && (
+					{ lineItems.length > 0 && (
 						<>
 							<HStack>
 								<Icon icon={ tag } size={ 18 } />
 								<Text variant="title.small">
-									{ __( 'Items', 'copy-paste-order-for-woocommerce' ) } ({ orderData.line_items.length })
+									{ __( 'Items', 'copy-paste-order-for-woocommerce' ) } ({ lineItems.length })
 								</Text>
 							</HStack>
 
 							<div className="cpofw-line-items">
-								{ orderData.line_items.slice( 0, 5 ).map( ( item, index ) => (
+								{ lineItems.slice( 0, 5 ).map( ( item, index ) => (
 									<HStack key={ index } justify="space-between">
 										<VStack spacing={ 1 }>
 											<Text>{ item.name }</Text>
@@ -147,9 +149,9 @@ const OrderSummary = ( { orderData } ) => {
 									</HStack>
 								) ) }
 
-								{ orderData.line_items.length > 5 && (
+								{ lineItems.length > 5 && (
 									<Text variant="muted">
-										{ __( '... and %d more items', 'copy-paste-order-for-woocommerce' ).replace( '%d', orderData.line_items.length - 5 ) }
+										{ __( '... and %d more items', 'copy-paste-order-for-woocommerce' ).replace( '%d', lineItems.length - 5 ) }
 									</Text>
 								) }
 							</div>

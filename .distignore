@@ -1,13 +1,19 @@
 
 .cache
+.git
 .github
+.distignore
+.wakatime-project
+.wordpress-org
 node_modules
-tests/cache
-tests/resultCache*
+tests
+vendor
 .babelrc
 .gitignore
 composer.*
 package.json
+yarn.lock
+eslint.config.js
 php*.dist
 postcss.config.js
 webpack.config.js

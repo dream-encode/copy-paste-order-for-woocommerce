@@ -26,7 +26,7 @@ const AdminOrdersPage = () => {
 					if ( row.dataset && row.dataset.id ) {
 						orderId = row.dataset.id
 					} else if ( row.id ) {
-						const orderIdMatch = row.id.match( /post-(\d+)/ )
+						const orderIdMatch = row.id.match( /^(?:post|order)-(\d+)$/ )
 
 						if ( orderIdMatch ) {
 							orderId = orderIdMatch[1]
@@ -88,7 +88,7 @@ const AdminOrdersPage = () => {
 		}
 
 		const addCopyIcons = () => {
-			const orderRows = document.querySelectorAll( 'tr[data-id], tr[id^="post-"]' )
+			const orderRows = document.querySelectorAll( 'tr[data-id], tr[id^="post-"], tr[id^="order-"]' )
 
 			orderRows.forEach( ( row ) => {
 				if ( row.querySelector( '.cpofw-copy-icon' ) ) {
@@ -100,7 +100,7 @@ const AdminOrdersPage = () => {
 				if ( row.dataset && row.dataset.id ) {
 					orderId = row.dataset.id
 				} else if ( row.id ) {
-					const match = row.id.match( /post-(\d+)/ )
+					const match = row.id.match( /^(?:post|order)-(\d+)$/ )
 
 					if ( match ) {
 						orderId = match[1]
